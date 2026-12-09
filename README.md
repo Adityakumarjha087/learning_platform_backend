@@ -1,77 +1,50 @@
-⚠️ Deployment Note
+# Learning Platform Backend
 
-> 📌 **Important**: Due to some deployment issues, the backend of this application has been deployed on **Render** instead of the default backend hosting service. This may lead to a few seconds delay in the first response due to server cold start on Render.
+**API:** https://learning-platform-backend-sa8z.onrender.com · **Frontend (live app):** https://learning-platform-frontend-gray.vercel.app ([source](https://github.com/Adityakumarjha087/learning_platform_frontend))
 
-## 🛠️ Tech Stack
+REST API for a course platform: learners sign up, browse and enroll in courses; admins create courses with
+sections, units, chapters and questions. Built with Node.js, Express 4, TypeScript, MongoDB (Mongoose 7)
+and JWT authentication. Hosted on Render (free instance: the first request after an idle period can take
+up to a minute while it wakes up).
 
-### Frontend
-- Next.js
-- CSS3
-- Axios (for API requests)
-- React Router
+See [WORKFLOW.md](WORKFLOW.md) for the architecture, request flow, data model and deployment details.
 
-### Backend
-- Node.js
-- Express.js
-- JWT Authentication
-- Bcrypt for password hashing
-- CORS & dotenv
-- Database: [MongoDB/MySQL]
+## Getting started
 
-### Deployment
-- Frontend: [Vercel/Netlify]
-- Backend: Render
+```bash
+npm ci
+cp .env.example .env   # or create .env with the variables below
+npm run dev            # ts-node + nodemon on http://localhost:5000
+npm run build          # compile to dist/
+npm start              # run dist/app.js
+npm test               # unit tests (node:test, no database needed)
+```
 
-## 📂 Folder Structure
+## Environment variables
 
-root/
-│
-├── client/ # React frontend
-│ └── src/
-│ ├── components/
-│ ├── pages/
-│ └── App.js
-│
-├── server/ # Node.js backend
-│ ├── routes/
-│ ├── controllers/
-│ ├── models/
-│ └── server.js
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string (defaults to `mongodb://localhost:27017/learning-platform`) |
+| `JWT_SECRET` | Secret used to sign and verify JWTs |
+| `ADMIN_SIGNUP_AUTH_TOKEN` | Token required by `POST /api/auth/create-admin` |
+| `PORT` | HTTP port (default 5000) |
 
-markdown
-Copy
-Edit
+## Main endpoints
 
-## 🔐 Features
+| Method | Path | Auth |
+| --- | --- | --- |
+| `POST` | `/api/auth/register`, `/api/auth/login` | none |
+| `POST` | `/api/auth/create-admin` | admin signup token |
+| `GET` | `/api/auth/me` | JWT |
+| `GET` | `/api/courses`, `/api/courses/:id` | none |
+| `GET` | `/api/courses/enrolled`, `/api/courses/instructor` | JWT |
+| `POST` | `/api/courses/:id/enroll` | JWT |
+| `POST` / `PUT` / `DELETE` | `/api/courses`, `/api/courses/:id` | JWT, admin |
+| `GET` / `PUT` | `/api/progress`, `/api/progress/:courseId` | JWT |
 
-- User Authentication (JWT based)
-- RESTful API integration
-- Secure password storage
-- Responsive UI
-- Error handling and validation
-- [Add your specific features here...]
+`GET /` answers with a plain-text liveness message.
 
-## 📦 Installation and Setup
+## Demo account
 
-
-Navigate to the project directory
-
-cd your-repo
-Install dependencies for frontend and backend
-
-
-cd client
-npm install
-
-cd ../server
-npm install
-Start the development servers
-
-# In client/
-npm start
-
-# In server/
-npm run dev
-🤝 Contributing
-Contributions, issues, and feature requests are welcome!
-Feel free to check the issues page.
+There are no demo credentials in this repository or in the frontend. Create an account on the
+[live app](https://learning-platform-frontend-gray.vercel.app/register).
