@@ -1,0 +1,14 @@
+# Dependencies and build output (Render runs `npm install && npm run build`)
+node_modules/
+dist/
+
+# Local environment files
+.env
+.env.*
+
+# Uploaded files
+uploads/
+
+# OS / editor
+.DS_Store
+*.log
