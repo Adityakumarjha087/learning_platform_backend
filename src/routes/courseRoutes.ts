@@ -17,15 +17,18 @@ const router = express.Router();
 
 router.use(checkDbConnection);
 
-router.get('/enrolled', getEnrolledCourses);
+// Routes that read req.user must run protect first: restrictTo only checks the role
+// of a user that protect has already loaded.
+router.get('/enrolled', protect, getEnrolledCourses);
 router.get('/', getCourses);
 
 router.get('/instructor', protect, getInstructorCourses);
 
-router.post('/', restrictTo('admin'), createCourse);
+router.post('/', protect, restrictTo('admin'), createCourse);
 router.get('/:id', getCourse);
-router.put('/:id', restrictTo('admin'), updateCourse);
-router.delete('/:id', restrictTo('admin'), deleteCourse);
-router.delete('/:id/students/:studentId', restrictTo('admin'), removeStudent);
+router.put('/:id', protect, restrictTo('admin'), updateCourse);
+router.delete('/:id', protect, restrictTo('admin'), deleteCourse);
+router.post('/:id/enroll', protect, enrollInCourse);
+router.delete('/:id/students/:studentId', protect, restrictTo('admin'), removeStudent);
 
 export default router;
